@@ -2,49 +2,46 @@
 
 namespace ClassMethodAssignment {
 
-    // Divider class: divides whole numbers and remembers the last answer.
+    // Divider class: holds methods that divide whole numbers.
     public class Divider {
 
-        // Property that holds the whole-number answer of the last division.
-        // "private set" means only this class can change it; Main can only read it.
+        // Property that stores the answer from DivideByTwo.
+        // "private set" on this class can access it.
         public int Result { get; private set; }
 
-        // Property that holds what was left over from the last division.
-        public int Remainder { get; private set; }
-
-        // Property that holds the divisor used in the last division,
-        // so Main can show what the number was divided by.
-        public int Divisor { get; private set; }
-
-        // VOID method: returns nothing.
-        // Divides the number passed to it by 2 and stores the answer
-        // in the Result and Remainder properties.
-        public void Divide(int number) {
-            // Reuse the overloaded version below, passing 2 as the divisor,
-            // so the division logic is written in only one place.
-            Divide(number, 2);
+        // Stoe the result for later.
+        public void DivideByTwo(int number) {
+            Result = number / 2;
         }
 
-        // OVERLOADED version of Divide.
-        // Same name, but it takes a second parameter (the divisor),
-        // so the caller can divide by any number, not only 2.
-        // C# picks this version when two arguments are passed in.
-        public void Divide(int number, int divisor) {
-           
-            // Remember which divisor was used.
-            Divisor = divisor;
+        // Method with out parameters.
+        // It divides the number by 2 and hands back two values at once
+        // through the "out" parameters: the quotient and the remainder.
+        // It also returns a bool: true if the number is even.
+        public bool SplitInHalf(int number, out int quotient, out int remainder) {
+            // Whole-number part of the division.
+            quotient = number / 2;
 
-            // Integer division: the decimal part is dropped (e.g. 7 / 2 = 3).
-            Result = number / divisor;
+            // Leftover part of the division (0 for even numbers, 1 or -1 for odd).
+            remainder = number % 2;
 
-            // Modulus (%) gives the leftover part (e.g. 7 % 2 = 1).
-            Remainder = number % divisor;
+            // A number is even when nothing is left over after dividing by 2.
+            return remainder == 0;
         }
 
-        // Returns true if the last division came out evenly (nothing left over).
-        public bool DividedEvenly() {
-            // No remainder means the number divided evenly.
-            return Remainder == 0;
+        // OVERLOADED version of SplitInHalf.
+        // Same name, but it takes an extra "divisor" parameter,
+        // so the caller can divide by any number instead of only 2.
+        // C# picks this version when three values plus two outs are passed in.
+        public bool SplitInHalf(int number, int divisor, out int quotient, out int remainder) {
+            // Whole-number part of number divided by divisor.
+            quotient = number / divisor;
+
+            // Leftover part of number divided by divisor.
+            remainder = number % divisor;
+
+            // True when the number divides evenly by the divisor.
+            return remainder == 0;
         }
     }
 }
